@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>枫下乐章 · 秋日写真作品集</title>
+<meta name="description" content="枫下乐章个人写真主页：秋日人像、漫画写实、三维渲染与漫展集邮作品展示。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#fbf4ea;
+    --card:#fffdf8;
+    --ink:#3a2a20;
+    --muted:#8a7464;
+    --accent:#c05a33;
+    --accent-2:#e08a4e;
+    --deep:#2e1f17;
+    --line:#ead9c6;
+    --shadow:0 18px 45px rgba(94,52,28,.14);
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{width:min(1120px,92%);margin:0 auto;}
+
+  /* ============ 导航 ============ */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,244,234,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:box-shadow .3s,border-color .3s,background .3s;
+  }
+  .nav.scrolled{box-shadow:0 6px 24px rgba(94,52,28,.10);border-bottom-color:var(--line);background:rgba(251,244,234,.94);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:1px;color:var(--deep);}
+  .brand .note{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:17px;
+    box-shadow:0 6px 16px rgba(192,90,51,.35);
+  }
+  .nav-links{display:flex;align-items:center;gap:34px;list-style:none;}
+  .nav-links a{font-size:15px;color:#5c4636;position:relative;padding:6px 2px;transition:color .25s;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .25s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--accent);color:#fff !important;padding:9px 20px !important;border-radius:999px;
+    box-shadow:0 8px 20px rgba(192,90,51,.32);transition:transform .25s,background .25s;
+  }
+  .nav-cta::after{display:none;}
+  .nav-cta:hover{background:#a84a28;transform:translateY(-2px);}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;}
+  .burger span{width:24px;height:2.5px;background:var(--deep);border-radius:2px;transition:.3s;}
+
+  /* ============ 首屏 Hero ============ */
+  .hero{
+    position:relative;min-height:92vh;display:flex;align-items:center;
+    background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ATKsbPy73oQI97xmjyNcRaACnMc") center/cover no-repeat;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(100deg,rgba(40,26,18,.90) 0%,rgba(66,38,24,.66) 46%,rgba(66,38,24,.28) 100%);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:84px 0;}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:3px;color:#f3c9a8;
+    border:1px solid rgba(243,201,168,.4);padding:7px 16px;border-radius:999px;margin-bottom:26px;
+    background:rgba(255,255,255,.06);
+  }
+  .hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);}
+  .hero h1{
+    font-size:clamp(44px,6.4vw,76px);font-weight:900;line-height:1.12;color:#fff8ef;letter-spacing:4px;
+    text-shadow:0 6px 30px rgba(0,0,0,.35);margin-bottom:22px;
+  }
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,#ffd9a8,#f0925a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{font-size:clamp(15px,1.6vw,18px);color:#f0e2d3;max-width:520px;margin-bottom:34px;font-weight:300;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:999px;font-size:15.5px;font-weight:500;
+    cursor:pointer;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 12px 28px rgba(192,90,51,.42);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(192,90,51,.5);}
+  .btn-ghost{border-color:rgba(255,248,239,.55);color:#fff8ef;background:rgba(255,255,255,.06);}
+  .btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px);}
+  .hero-meta{display:flex;gap:30px;flex-wrap:wrap;color:#e7d6c4;font-size:13.5px;}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px;}
+  .hero-meta i{font-style:normal;color:var(--accent-2);font-size:15px;}
+  .hero-photo{position:relative;justify-self:center;width:min(380px,100%);}
+  .hero-photo .frame{
+    border-radius:26px;overflow:hidden;border:7px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 70px rgba(0,0,0,.45);transform:rotate(0deg);transition:transform .2s;
+  }
+  .hero-photo:hover .frame{transform:rotate(0deg) scale(1.02);}
+  .hero-photo .frame img{width:100%;aspect-ratio:2/3;object-fit:cover;}
+  .float-card{
+    position:absolute;left:-26px;bottom:34px;background:rgba(255,253,248,.95);border-radius:16px;
+    padding:13px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+    animation:floaty 3.5s ease-in-out infinite;
+  }
+  .float-card .ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:18px;}
+  .float-card b{display:block;font-size:14px;color:var(--deep);}
+  .float-card small{font-size:12px;color:var(--muted);}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:rgba(255,248,239,.75);font-size:12px;letter-spacing:2px;display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .scroll-hint .mouse{width:22px;height:36px;border:2px solid rgba(255,248,239,.6);border-radius:12px;position:relative;}
+  .scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:7px;margin-left:-2px;border-radius:3px;background:#fff;animation:wheel 1.6s infinite;}
+  @keyframes wheel{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(12px);}}
+
+  /* ============ 通用区块 ============ */
+  section{padding:96px 0;}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+  .sec-kicker{display:inline-block;font-size:12.5px;letter-spacing:4px;color:var(--accent);font-weight:700;margin-bottom:14px;}
+  .sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:900;color:var(--deep);letter-spacing:2px;margin-bottom:14px;}
+  .sec-head p{color:var(--muted);font-size:15.5px;}
+  .sec-head .rule{width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));margin:18px auto 0;}
+
+  /* ============ 作品相册 ============ */
+  #works{background:linear-gradient(180deg,var(--bg) 0%,#f7ecdd 100%);}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px;grid-auto-flow:dense;}
+  .card{
+    position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;background:var(--card);
+    box-shadow:0 10px 30px rgba(94,52,28,.10);transition:transform .35s,box-shadow .35s;
+  }
+  .card:hover{transform:translateY(-7px);box-shadow:var(--shadow);}
+  .card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+  .card.wide{grid-column:span 2;}
+  .card.wide img{aspect-ratio:16/9;}
+  .card:hover img{transform:scale(1.07);}
+  .card-mask{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:20px 18px 16px;background:linear-gradient(180deg,transparent 42%,rgba(35,21,13,.82) 100%);
+    opacity:0;transition:opacity .35s;
+  }
+  .card:hover .card-mask{opacity:1;}
+  .card-mask h3{color:#fff;font-size:17px;font-weight:700;letter-spacing:1px;margin-bottom:3px;}
+  .card-mask span{color:#f0d9c4;font-size:12.5px;}
+  .card-zoom{
+    position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--accent);font-size:16px;
+    opacity:0;transform:scale(.7);transition:.35s;
+  }
+  .card:hover .card-zoom{opacity:1;transform:scale(1);}
+
+  /* ============ 视频作品 ============ */
+  #videos{background:linear-gradient(180deg,#f7ecdd 0%,var(--bg) 100%);}
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+  .video-card{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;
+    box-shadow:0 10px 30px rgba(94,52,28,.10);transition:transform .35s,box-shadow .35s;
+    display:flex;flex-direction:column;
+  }
+  .video-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#1c120c;}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .video-info h3{font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.5;}
+  .video-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:auto;}
+  .video-tag{font-size:12px;padding:4px 12px;border-radius:999px;background:#f6e7d6;color:var(--accent);font-weight:500;}
+  .video-link{font-size:12.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px;transition:color .25s;}
+  .video-link:hover{color:var(--accent);}
+
+  /* ============ 关于 ============ */
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center;}
+  .about-photo{position:relative;}
+  .about-photo .main{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);}
+  .about-photo .main img{width:100%;aspect-ratio:1/1;object-fit:cover;}
+  .about-photo .badge{
+    position:absolute;bottom:-22px;right:-14px;background:var(--deep);color:#fff8ef;border-radius:18px;
+    padding:18px 24px;box-shadow:var(--shadow);text-align:center;
+  }
+  .about-photo .badge b{font-family:"Noto Serif SC",serif;font-size:30px;color:var(--accent-2);display:block;line-height:1.1;}
+  .about-photo .badge span{font-size:12.5px;color:#e7d6c4;letter-spacing:1px;}
+  .about-text .sec-kicker{margin-bottom:12px;}
+  .about-text h2{font-size:clamp(28px,3.6vw,38px);color:var(--deep);font-weight:900;letter-spacing:2px;margin-bottom:20px;}
+  .about-text p{color:#6b5747;font-size:15.5px;margin-bottom:16px;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px;}
+  .chip{
+    font-size:13px;padding:8px 17px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    color:#7a5a44;transition:.25s;
+  }
+  .chip:hover{border-color:var(--accent-2);color:var(--accent);transform:translateY(-2px);}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:28px;}
+  .stat b{font-family:"Noto Serif SC",serif;font-size:30px;color:var(--accent);font-weight:900;display:block;}
+  .stat span{font-size:13px;color:var(--muted);}
+
+  /* ============ 联系 ============ */
+  #contact{padding:90px 0;}
+  .contact-card{
+    position:relative;overflow:hidden;border-radius:30px;padding:70px 40px;text-align:center;color:#fff8ef;
+    background:linear-gradient(135deg,#3a2418 0%,#5c3520 55%,#8a4a28 100%);
+    box-shadow:0 30px 70px rgba(74,42,26,.35);
+  }
+  .contact-card::before{
+    content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,138,78,.35),transparent 70%);top:-140px;right:-100px;
+  }
+  .contact-card::after{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,138,78,.22),transparent 70%);bottom:-130px;left:-90px;
+  }
+  .contact-card > *{position:relative;z-index:1;}
+  .contact-card h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:2px;margin-bottom:14px;}
+  .contact-card p{color:#ecd9c6;max-width:520px;margin:0 auto 32px;font-size:15.5px;}
+  .contact-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:34px;}
+  .socials{display:flex;gap:14px;justify-content:center;}
+  .social{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);transition:.25s;
+  }
+  .social:hover{background:var(--accent-2);border-color:var(--accent-2);transform:translateY(-4px);}
+  .social svg{width:20px;height:20px;fill:#fff8ef;}
+
+  /* ============ 页脚 ============ */
+  footer{background:var(--deep);color:#c9b4a2;padding:44px 0 34px;text-align:center;}
+  footer .f-brand{font-family:"Noto Serif SC",serif;font-size:19px;color:#fff8ef;letter-spacing:2px;margin-bottom:10px;}
+  footer p{font-size:12.5px;line-height:1.9;}
+  footer .demo-note{color:#8f7a68;margin-top:12px;font-size:12px;}
+
+  /* ============ 灯箱 ============ */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(22,13,8,.93);
+    display:flex;align-items:center;justify-content:center;padding:40px 20px;
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  }
+  .lightbox.open{opacity:1;visibility:visible;}
+  .lb-inner{position:relative;max-width:92vw;max-height:88vh;display:flex;flex-direction:column;align-items:center;}
+  .lb-inner img{max-width:92vw;max-height:78vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+  .lb-caption{color:#f3e4d4;margin-top:16px;font-size:14.5px;letter-spacing:1px;}
+  .lb-close{
+    position:absolute;top:-18px;right:-18px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+    background:#fff;color:var(--deep);font-size:20px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  }
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.12);color:#fff;font-size:22px;display:grid;place-items:center;transition:.25s;
+  }
+  .lb-nav:hover{background:var(--accent);}
+  .lb-prev{left:-70px;} .lb-next{right:-70px;}
+
+  /* ============ Toast ============ */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:120;
+    background:var(--deep);color:#fff8ef;padding:13px 24px;border-radius:999px;font-size:13.5px;
+    opacity:0;visibility:hidden;transition:.3s;box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+  /* ============ 滚动渐入 ============ */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;gap:44px;padding:64px 0 90px;text-align:center;}
+    .hero-sub{margin-left:auto;margin-right:auto;}
+    .hero-actions,.hero-meta{justify-content:center;}
+    .hero-photo{width:min(300px,78%);}
+    .float-card{left:-10px;bottom:20px;}
+    .about-grid{grid-template-columns:1fr;gap:56px;}
+    .about-photo{max-width:420px;margin:0 auto;}
+    .about-photo .badge{right:6px;}
+    .lb-prev{left:6px;} .lb-next{right:6px;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(251,244,234,.98);
+      border-bottom:1px solid var(--line);padding:10px 0 18px;box-shadow:0 18px 30px rgba(94,52,28,.12);
+      max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    .nav-links.open{max-height:340px;}
+    .nav-links li{width:100%;text-align:center;}
+    .nav-links a{display:block;padding:14px 0;font-size:16px;}
+    .nav-links .nav-cta{margin:10px 24px 0;}
+    .burger{display:flex;}
+    section{padding:70px 0;}
+    .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+    .card.wide{grid-column:span 2;}
+    .card img{aspect-ratio:3/4;}
+    .card.wide img{aspect-ratio:16/10;}
+    .video-grid{grid-template-columns:1fr;gap:18px;}
+    .stats{gap:10px;}
+    .stat b{font-size:24px;}
+    .contact-card{padding:54px 24px;}
+    .scroll-hint{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="枫下乐章首页">
+      <span class="note">♪</span>
+      <span>枫下乐章</span>
+    </a>
+    <button class="burger" id="burger" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"><span>首页</span></a></li>
+      <li><a href="#works"><span>作品</span></a></li>
+      <li><a href="#videos"><span>视频</span></a></li>
+      <li><a href="#about"><span>关于</span></a></li>
+      <li><a href="#contact"><span>联系</span></a></li>
+      <li><a class="nav-cta" href="#contact"><span>约拍合作</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="hero-tag"><span class="dot"></span><span>AUTUMN PORTRAIT · 秋日写真</span></span>
+      <h1>在枫叶落满的路上<br>遇见<em>温柔的光</em></h1>
+      <p class="hero-sub">记录光影，留住瞬间。漫画写实与三维渲染风格的人像创作，漫展集邮与秋日外景，把每一次心动都装进相册。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works"><span>浏览作品</span><span>→</span></a>
+        <a class="btn btn-ghost" href="#about"><span>关于我</span></a>
+      </div>
+      <div class="hero-meta">
+        <span><i>◈</i><span>秋日外景 · 枫叶林</span></span>
+        <span><i>◈</i><span>漫画写实 / 三维渲染</span></span>
+        <span><i>◈</i><span>漫展集邮 · 人像写真</span></span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IWn2bfRs0oBlnax3jhdc0hyBnpA" alt="秋日枫叶林中手持萨克斯的少女" loading="eager">
+      </div>
+      <div class="float-card">
+        <span class="ic">🍁</span>
+        <span><b>枫下乐章</b><small>秋 · 枫叶与萨克斯</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="mouse"></span>
+    <span>SCROLL</span>
+  </div>
+</header>
+
+<!-- ===== 作品相册 ===== -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">GALLERY</span>
+      <h2>作品相册</h2>
+      <p>秋日枫叶林外景组图，点击任意照片可放大浏览。</p>
+      <div class="rule"></div>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure class="card reveal" data-title="枫下乐章 · 全身外景">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IWn2bfRs0oBlnax3jhdc0hyBnpA" alt="枫叶林小径上手持萨克斯的少女全身照" loading="lazy">
+        <span class="card-zoom">⤢</span>
+        <figcaption class="card-mask">
+          <h3>枫下乐章 · 全身外景</h3>
+          <span>秋日枫叶林 / 人像写真</span>
+        </figcaption>
+      </figure>
+      <figure class="card reveal" data-title="林间回望 · 方形构图">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AG0cbHcvIokJp7xq2NCcPCGKn7b" alt="方形构图的枫叶林人像" loading="lazy">
+        <span class="card-zoom">⤢</span>
+        <figcaption class="card-mask">
+          <h3>林间回望</h3>
+          <span>方形构图 / 光影</span>
+        </figcaption>
+      </figure>
+      <figure class="card reveal" data-title="红叶树冠 · 秋意特写">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GL1fbfBu5oxz9MxW5vrc4iZhnse" alt="红黄相间的枫叶树冠特写" loading="lazy">
+        <span class="card-zoom">⤢</span>
+        <figcaption class="card-mask">
+          <h3>红叶树冠</h3>
+          <span>秋日色彩 / 氛围空镜</span>
+        </figcaption>
+      </figure>
+      <figure class="card reveal" data-title="侧脸与萨克斯 · 细节">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O8LcbalF4or9tPxpggicIz12nrf" alt="少女侧脸与金色萨克斯细节" loading="lazy">
+        <span class="card-zoom">⤢</span>
+        <figcaption class="card-mask">
+          <h3>侧脸与萨克斯</h3>
+          <span>人物细节 / 道具</span>
+        </figcaption>
+      </figure>
+      <figure class="card wide reveal" data-title="枫叶隧道 · 横幅氛围">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ATKsbPy73oQI97xmjyNcRaACnMc" alt="枫叶隧道横幅氛围图" loading="lazy">
+        <span class="card-zoom">⤢</span>
+        <figcaption class="card-mask">
+          <h3>枫叶隧道 · 横幅氛围</h3>
+          <span>16:9 横幅 / 首屏主视觉</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视频作品 ===== -->
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">VIDEO WORKS</span>
+      <h2>视频作品</h2>
+      <p>页面内直接播放 B 站视频；以下为演示占位，替换成你自己的 BV 号即可。</p>
+      <div class="rule"></div>
+    </div>
+    <div class="video-grid">
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1rR4y147ps&page=1&high_quality=1&danmaku=0" title="秋日红枫制服少女约拍纪实" loading="lazy" allowfullscreen allow="fullscreen; autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe>
+        </div>
+        <div class="video-info">
+          <h3><span>秋日红枫 × 制服少女 · 约拍纪实</span></h3>
+          <div class="video-meta">
+            <span class="video-tag">秋日人像</span>
+            <span class="video-tag">摄影 VLOG</span>
+            <a class="video-link" href="https://www.bilibili.com/video/BV1rR4y147ps/" target="_blank" rel="noopener"><span>在 B 站打开 ↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1BCnW6XE87&page=1&high_quality=1&danmaku=0" title="良牙秋典漫展集邮混剪" loading="lazy" allowfullscreen allow="fullscreen; autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe>
+        </div>
+        <div class="video-info">
+          <h3><span>良牙秋典漫展 · 集邮混剪</span></h3>
+          <div class="video-meta">
+            <span class="video-tag">漫展集邮</span>
+            <span class="video-tag">Cosplay</span>
+            <a class="video-link" href="https://www.bilibili.com/video/BV1BCnW6XE87/" target="_blank" rel="noopener"><span>在 B 站打开 ↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV13EhH6bEKx&page=1&high_quality=1&danmaku=0" title="半写实动漫女孩三渲二渲染" loading="lazy" allowfullscreen allow="fullscreen; autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe>
+        </div>
+        <div class="video-info">
+          <h3><span>半写实动漫女孩 · 三渲二渲染</span></h3>
+          <div class="video-meta">
+            <span class="video-tag">漫画写实</span>
+            <span class="video-tag">三维渲染</span>
+            <a class="video-link" href="https://www.bilibili.com/video/BV13EhH6bEKx/" target="_blank" rel="noopener"><span>在 B 站打开 ↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于 ===== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <div class="main">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AG0cbHcvIokJp7xq2NCcPCGKn7b" alt="枫叶林中的人像作品" loading="lazy">
+      </div>
+      <div class="badge">
+        <b>5+</b>
+        <span>创作风格方向</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="sec-kicker">ABOUT ME</span>
+      <h2>关于我</h2>
+      <p>你好，我是一名喜欢用镜头与画笔记录温柔瞬间的创作者。偏爱秋日的暖光、枫叶的红金渐变，也热衷于把真实人像转化为漫画写实与三维渲染风格的作品。</p>
+      <p>日常创作涵盖人像写真、漫展集邮、二次元同人与氛围空镜。相信好的作品不只是清晰的五官，更是光线、情绪与故事感的总和。</p>
+      <div class="chips">
+        <span class="chip">漫画写实</span>
+        <span class="chip">三维渲染</span>
+        <span class="chip">秋日人像</span>
+        <span class="chip">漫展集邮</span>
+        <span class="chip">二次元同人</span>
+        <span class="chip">光影调色</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>12+</b><span>公开作品（示例）</span></div>
+        <div class="stat"><b>3</b><span>常驻拍摄城市（示例）</span></div>
+        <div class="stat"><b>5</b><span>风格方向（示例）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2>一起记录下一个秋天</h2>
+      <p>约拍、合作、作品授权或只是想聊聊光影与创作，都欢迎联系我。邮件通常会在 1–2 个工作日内回复。</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:hello@example.com"><span>发送邮件</span><span>✉</span></a>
+        <a class="btn btn-ghost" href="#works"><span>回看作品</span></a>
+      </div>
+      <div class="socials">
+        <a class="social" href="#" data-tip="微信链接为示例，请替换为你的微信号或二维码" aria-label="微信">
+          <svg viewBox="0 0 24 24"><path d="M8.7 3C4.9 3 2 5.5 2 8.7c0 1.8 1 3.4 2.6 4.5l-.6 2 2.3-1.2c.7.2 1.4.3 2.1.3h.6a5.6 5.6 0 0 1-.2-1.5c0-3 2.8-5.4 6.3-5.4h.6C15.1 4.7 12.2 3 8.7 3Zm-2.4 3.2a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9Zm4.8 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9ZM22 12.8c0-2.7-2.5-4.9-5.6-4.9s-5.6 2.2-5.6 4.9 2.5 4.9 5.6 4.9c.6 0 1.2-.1 1.8-.3l1.9 1-.5-1.7c1.4-.9 2.4-2.3 2.4-3.9Zm-7.4-1.1a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Zm3.6 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/></svg>
+        </a>
+        <a class="social" href="#" data-tip="微博链接为示例，请替换为你的主页地址" aria-label="微博">
+          <svg viewBox="0 0 24 24"><path d="M10.1 20.5c-4.3.4-8-1.5-8.2-4.3-.2-2.9 3.2-5.5 7.5-5.9 4.3-.4 8 1.5 8.2 4.3.2 2.8-3.2 5.5-7.5 5.9Zm.7-2.1c.4-1.3-.6-2.6-2.2-2.9-1.6-.3-3.2.5-3.6 1.8-.4 1.3.6 2.6 2.2 2.9 1.6.3 3.2-.5 3.6-1.8Zm-1.1-.6c-.1.4-.5.7-.9.6-.4-.1-.6-.5-.5-.9.1-.4.5-.7.9-.6.4.1.6.5.5.9ZM18.6 8.3c-.4-.1-.7-.2-.5-.7.4-1 .4-1.9 0-2.5-.7-1-2.6-1-4.8-.1 0 0-.7.3-.5-.3.3-1-.1-1.9-.9-2.1-1-.3-2.1.5-2.5 1.8-.3.9 0 1.7.5 1.7.2 0 .4-.1.5-.3.2-.4.5-.7.9-.6.4.1.5.4.4.8-.1.4.1.7.5.8 1.4.3 2.4 1.2 2.2 2.2-.1.6-.7 1-1.5 1.2-.5.1-.8.5-.7 1 .1.5.5.8 1 .7 1.9-.4 3.4-1.4 3.7-2.7.2-.8-.1-1.5-.7-1.9Zm2.9-3.1c-.8-.9-2-1.2-3.1-1-.4.1-.7.5-.6.9.1.4.5.7.9.6.7-.1 1.4.1 1.9.6.5.5.7 1.2.6 1.9-.1.4.2.8.6.9h.2c.4 0 .7-.3.7-.7.2-1.2-.2-2.4-1.2-3.2Zm-1.9 1.8c-.4-.4-.9-.5-1.4-.4-.3.1-.5.4-.4.7.1.3.4.5.7.4.2 0 .4.1.5.2.1.2.2.4.1.6-.1.3.1.6.4.7h.2c.3 0 .5-.2.6-.5.1-.6-.1-1.2-.7-1.7Z"/></svg>
+        </a>
+        <a class="social" href="#" data-tip="小红书链接为示例，请替换为你的主页地址" aria-label="小红书">
+          <svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3.2 5.2v7.6h1.7v-2.6h1.5c1.5 0 2.4-.8 2.4-2.5 0-1.6-.9-2.5-2.4-2.5H7.2Zm1.7 1.4h1.3c.7 0 1.1.4 1.1 1.1 0 .7-.4 1.1-1.1 1.1H8.9V9.6Zm6.1-1.4v7.6h1.7v-7.6h-1.7Zm4.4 0h-1.7v7.6h1.7V8.2Z"/></svg>
+        </a>
+        <a class="social" href="mailto:hello@example.com" aria-label="邮箱">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 8.2L4.6 7.2v9.3h14.8V7.2L12 13.2Zm0-1.9L18.3 7H5.7L12 11.3Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="f-brand">枫下乐章 · Maple Melody</div>
+    <p>© 2026 枫下乐章作品集 · 用光影记录每一个温柔瞬间</p>
+    <p class="demo-note">本页面为演示模板：作品图由同一张秋日写真裁切而成，视频为 B 站公开示例，文案、数据与联系方式均为示例，替换为你的真实素材即可上线。</p>
+  </div>
+</footer>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img id="lbImg" src="" alt="作品大图">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 导航：滚动阴影 + 移动端菜单 */
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  }, {passive:true});
+  burger.addEventListener('click', function(){
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+
+  /* 滚动渐入 */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* 灯箱：图片地址全部来自页面 DOM，不在脚本中写死 URL */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCaption = document.getElementById('lbCaption');
+  var idx = 0;
+
+  function show(i){
+    idx = (i + cards.length) % cards.length;
+    var img = cards[idx].querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbCaption.textContent = cards[idx].getAttribute('data-title') || img.alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  cards.forEach(function(card, i){
+    card.addEventListener('click', function(){ show(i); });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') show(idx-1);
+    if(e.key === 'ArrowRight') show(idx+1);
+  });
+
+  /* 示例社交链接提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  document.querySelectorAll('.social[data-tip]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      showToast(a.getAttribute('data-tip'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
