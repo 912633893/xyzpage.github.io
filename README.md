@@ -1,2 +1,2 @@
-# xyz.github.io
+# xyzpage.github.io
 XYZ
